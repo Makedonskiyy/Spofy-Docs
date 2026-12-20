@@ -23,10 +23,16 @@ Open **Overlay only** in the main menu to inspect the connection. In older build
 
 With compatible integration and the Trainer or Both edition, **Player** contains **God Mode**, **Wipe Heat** and **Never Wanted**. Use **Vehicle → Spawner** to browse vehicles. Online-only builds exclude trainer actions.
 
+## Object editor and flight
+
+Press **F9** by default to enter or exit the object editor. Aim at an object and hold the left mouse button to move it. **Alt + wheel** changes the distance, **Q / E** rotate the object and right-click opens its properties.
+
+To fly as your character, choose **Camera → Noclip Flight**. The toggle key is unassigned by default. Enable control hints to see your current bindings at the bottom of the screen.
+
 ## Vehicle pictures and ratings
 
-1. Enable previews in the trainer. Open **Vehicle → Spawner** and highlight a model.
-2. Place your compatible [optional WebP pack](https://github.com/joeplenty/menyoo-dx12/pull/170) in `mods/Spofy/previews.zip`. Keep the ZIP intact. Only the artwork archive is needed. Leave other DLLs out of the installation.
+1. In Spofy 4.6.1 or later, select **Vehicle → Spawner → Download vehicle photos** in Trainer or Both. Spofy downloads [afkarxyz’s optional Menyoo pack](https://github.com/joeplenty/menyoo-dx12/pull/170) from GitHub (5.2 MiB), verifies SHA-256 and enables previews. Highlight a vehicle after the confirmation appears.
+2. To install manually, save a compatible ZIP as `mods/Spofy/previews.zip` without extracting it and enable previews. Spofy keeps existing archives. If yours is damaged, close the game and move it to a backup folder before retrying.
 3. For individual images, use `mods/Spofy/Previews/vehicles/<16-digit-model-id>.webp`. Press **Ctrl + your open key** to refresh.
 
 Spofy checks exact model IDs. Without artwork the card shows the model information. [GTABase](https://www.gtabase.com/gta-6/vehicles/) ratings are available for selected base models. The speed score is out of 10. Unknown prices are omitted.
