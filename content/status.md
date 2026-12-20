@@ -17,9 +17,19 @@ The default controller shortcut is **RB / R1 + D-pad down**. F10 opens VODKA set
 
 ## Why are tabs missing?
 
-Open **Overlay only** in the main menu to inspect the game connection in v4.6.0. In older builds, check `mods\Spofy\spofy_proxy.log`. Seeing `Universal DX12 Mode` and `rvas_loaded=false` together means the menu can render but the game connection is unavailable. The example JSON contains zero values. Renaming it, reinstalling or changing the open key cannot provide a working map.
+From v4.6.1 the Windows client includes the map and names for GTA VI 1.0.2.1. Update and restart the game. With a fresh mods installation, check `mods/Spofy/rvas.json` and `mods/Spofy/names.json`. The v4.6.0 updater replaces only the DLL, so the new DLL also carries fallback game data. Keep a backup of any local overrides.
+
+Open **Overlay only** in the main menu to inspect the connection. In older builds, check `mods/Spofy/spofy_proxy.log`. If you see both `Universal DX12 Mode` and `rvas_loaded=false`, check the game build, edition and loading path. The example map contains zeros.
 
 With compatible integration and the Trainer or Both edition, **Player** contains **God Mode**, **Wipe Heat** and **Never Wanted**. Use **Vehicle → Spawner** to browse vehicles. Online-only builds exclude trainer actions.
+
+## Vehicle pictures and ratings
+
+1. Enable previews in the trainer. Open **Vehicle → Spawner** and highlight a model.
+2. Place your compatible [optional WebP pack](https://github.com/joeplenty/menyoo-dx12/pull/170) in `mods/Spofy/previews.zip`. Keep the ZIP intact. Only the artwork archive is needed. Leave other DLLs out of the installation.
+3. For individual images, use `mods/Spofy/Previews/vehicles/<16-digit-model-id>.webp`. Press **Ctrl + your open key** to refresh.
+
+Spofy checks exact model IDs. Without artwork the card shows the model information. [GTABase](https://www.gtabase.com/gta-6/vehicles/) ratings are available for selected base models. The speed score is out of 10. Unknown prices are omitted.
 
 ## Check a slowdown
 

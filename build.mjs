@@ -69,7 +69,7 @@ for(const [path,{html}] of htmlByPath) {
 }
 writeFileSync('dist/llms.txt', [
   '# Spofy Trainer + Online',
-  '> Public client packages need compatible game integration for gameplay. Without it only the overlay works.',
+  '> Spofy v4.6.1 includes game data for GTA VI 1.0.2.1. Verify integration in the main menu before playing.',
   '',
   '- [Install with an agent](https://raw.githubusercontent.com/Makedonskiyy/Spofy/main/skills/install-spofy/SKILL.md)',
   ...index.map(p=>'- ['+p.title+'](https://makedonskiyy.github.io'+p.url+')')

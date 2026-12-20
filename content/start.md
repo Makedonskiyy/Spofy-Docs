@@ -3,7 +3,7 @@
 Set up Spofy for GTA 6 on Windows x64. Start with your own game files and a separate runner that supports x64 mods.
 
 > **Check compatibility first**<br>
-> Public builds ship without an active game address map. If Spofy says **Overlay only**, player actions, vehicle spawning and shared-world play are unavailable. Choosing Both will not change this. [Check your installation](status.md).
+> From v4.6.1, the Windows client includes a game map and catalog for GTA VI 1.0.2.1. Check integration in the main menu. Overlay-only mode cannot spawn vehicles or start co-op. [Check your installation](status.md).
 
 ## Choose an edition
 
