@@ -5,6 +5,7 @@
 | Action | Keyboard | Numpad |
 |---|---|---|
 | Open or close | F7 by default, Home if open_key = 36 | |
+| Open Online in main builds | F5 | |
 | Move through rows | ↑ / ↓ | 8 / 2 |
 | Adjust a value | ← / → | 4 / 6 |
 | Select | Enter | 5 |
@@ -31,11 +32,11 @@ To fly as your character, choose **Camera → Noclip Flight**. The toggle key is
 
 ## Vehicle pictures and ratings
 
-1. In Spofy 4.6.1 or later, open **Vehicle → Spawner**, choose a category and highlight a model. Trainer and Both include [afkarxyz’s Menyoo studio images](https://github.com/joeplenty/menyoo-dx12/pull/170) for all 327 catalog vehicles. No extra download is needed.
+1. In Spofy 4.6.1 or later, open **Vehicle → Spawner**, choose a category and highlight a model. Trainer and Both include studio images for all 327 catalog vehicles. No extra download is needed.
 2. If an older configuration disabled previews, enable **Settings → Show Item Preview PNGs**. The four icons indicate speed rating, road score, off-road score and seats when available.
 3. For individual images, use `mods/Spofy/Previews/vehicles/<16-digit-model-id>.webp`. Press **Ctrl + your open key** to refresh.
 
-Spofy checks exact model IDs. Without artwork the card shows the model information. [GTABase](https://www.gtabase.com/gta-6/vehicles/) ratings are available for selected base models. The speed score is out of 10. Unknown prices are omitted.
+Spofy checks exact model IDs. Without artwork the card shows the model information. Ratings are available for selected base models. The speed score is out of 10. Unknown prices are omitted.
 
 ## Check a slowdown
 

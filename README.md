@@ -6,4 +6,4 @@ Edit the Markdown guides in `content/`. Keep the localized installation instruct
 
 Use Node 22 or newer and run `npm ci` then `npm run build`. Serve the output at `/Spofy-Docs/`. Pushes to main deploy via GitHub Pages.
 
-The guides and menu previews are adapted from [Spofy Trainer + Online](https://github.com/Makedonskiyy/Spofy), derived from Menyoo DX12. See [MIT license](LICENSE). Independent project, unaffiliated with Rockstar Games or Take-Two Interactive.
+The guides and menu previews are adapted from [Spofy Trainer + Online](https://github.com/Makedonskiyy/Spofy). See the [MIT license](LICENSE) and [source credits](https://github.com/Makedonskiyy/Spofy/blob/main/docs/SOURCES.md). Independent project, unaffiliated with Rockstar Games or Take-Two Interactive.
