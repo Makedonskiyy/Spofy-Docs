@@ -12,7 +12,14 @@ function toggle(on){
 }
 menu.onclick=()=>toggle(!document.body.classList.contains('open'))
 document.addEventListener('click',e=>{if(!e.target.closest('#nav,.burger')) toggle(false)})
-$('select').onchange=e=>location.assign(e.target.selectedOptions[0].dataset.href)
+const languages=$('#languages')
+$('#language').onclick=()=>{
+ languages.showModal()
+ languages.querySelector('[aria-current]').focus()
+}
+$('[data-lang-close]').onclick=()=>languages.close()
+languages.onclick=e=>{if(e.target===languages)languages.close()}
+languages.onclose=()=>$('#language').focus()
 let index, timer, submitWhenReady=false
 const results=$('.results')
 function display(){
@@ -58,6 +65,7 @@ $('[data-close]').onclick=()=>dialog.close()
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
 input.oninput=()=>{submitWhenReady=false;display()}
 document.addEventListener('keydown',e=>{
+ if(languages.open) return
  if((e.ctrlKey||e.metaKey)&&e.code==='KeyK'){e.preventDefault();search()}
  if(e.key==='Escape')toggle(false)
  if(!dialog.open) return

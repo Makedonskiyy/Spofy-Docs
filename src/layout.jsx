@@ -1,6 +1,13 @@
 import {BookOpen,MonitorDown,Bot,Keyboard,Gamepad2,Cable,Server,Globe,SquareTerminal,Blocks,Activity,Car,Menu,Search,Download,ArrowUpRight,Copy,AlignLeft,Globe2,ChevronDown,ChevronRight,Settings2,X,FileText,ArrowRight} from 'lucide-react'
 
 const languages={en:'English',ru:'Русский',de:'Deutsch',es:'Español',fr:'Français',it:'Italiano','pt-BR':'Português',tr:'Türkçe','zh-CN':'简体中文','zh-TW':'繁體中文'}
+const chooser={
+ en:['Choose language','Windows setup','Close'],ru:['Выберите язык','Установка на Windows','Закрыть'],
+ de:['Sprache wählen','Windows-Installation','Schließen'],es:['Elegir idioma','Instalación en Windows','Cerrar'],
+ fr:['Choisir la langue','Installation sous Windows','Fermer'],it:['Scegli la lingua','Installazione su Windows','Chiudi'],
+ 'pt-BR':['Escolha o idioma','Instalação no Windows','Fechar'],tr:['Dil seçin','Windows kurulumu','Kapat'],
+ 'zh-CN':['选择语言','Windows 安装指南','关闭'],'zh-TW':['選擇語言','Windows 安裝指南','關閉']
+}
 const guides=[
  ['','start','Quick start',BookOpen,0,'ru','start-ru','Быстрый старт'],
  ['windows','INSTALL','Windows setup',MonitorDown,0,'ru/windows','INSTALL.ru','Установка на Windows'],
@@ -49,6 +56,7 @@ export function Layout({p,title,body,toc,root,url,site,project,description}){
  const t=(a,b)=>ru?b:a
  const home=root+(ru?'ru/':'')
  const find=id=>pages.find(x=>x.id===id)
+ const [choose,setup,close]=chooser[p.lang]
  const nav=pages.filter(x=>x.lang===(ru?'ru':'en')||(ru && x.section>=2)).sort((a,b)=>a.section-b.section)
  const groups=ru?['Начало работы','Совместная игра','Серверы (EN)','Разработка (EN)']:['Getting started','Online','Hosting','Developers']
  const next=nav[nav.findIndex(x=>x===p)+1]
@@ -65,10 +73,7 @@ export function Layout({p,title,body,toc,root,url,site,project,description}){
  <a className="brand" href={home}><img src={root+'mark.svg'} alt="" width="27" height="27"/>Spofy <span>Docs</span></a>
  <button id="search" aria-label={search}><Search size={17}/><span>{search}</span><kbd>Ctrl K</kbd></button>
  <div className="tools">
- <label><Globe2 size={17}/><span>{p.lang.split('-')[0].toUpperCase()}</span><ChevronDown size={13}/>
- <select aria-label={t('Language','Язык')} defaultValue={p.lang}>{Object.entries(languages).map(([code,name])=>{
- const target=code===p.lang?p:code==='en'?find(p.pair):code==='ru'?find(p.lang==='en'?p.pair:'ru/windows'):find(code+'/windows')
- return <option key={code} value={code} data-href={url(target)}>{name}</option>})}</select></label>
+ <button id="language" aria-label={choose} aria-haspopup="dialog" aria-controls="languages"><Globe2 size={17}/><span>{p.lang.toUpperCase()}</span><ChevronDown size={13}/></button>
  <a className="repo" href={project}>GitHub <ArrowUpRight size={14}/></a>
  <a className="primary" aria-label={t('Releases','Релизы')} href={project+'/releases/latest'}><Download size={16}/><span>{t('Releases','Релизы')}</span></a>
  </div></div></header>
@@ -91,6 +96,15 @@ export function Layout({p,title,body,toc,root,url,site,project,description}){
  </aside>
  </div>
  <dialog aria-label={search}><div className="find"><Search size={20}/><input autoFocus type="search" aria-label={search} placeholder={search}/><button aria-label={t('Close','Закрыть')} data-close><X size={20}/></button></div><div className="results"/></dialog>
+ <dialog id="languages" aria-labelledby="language-title">
+ <div className="lang-head"><h2 id="language-title">{choose}</h2><button aria-label={close} data-lang-close><X size={19}/></button></div>
+ <div className="lang-list">{Object.entries(languages).map(([code,name])=>{
+ const exact=code===p.lang?p:pages.find(x=>x.lang===code && x.id===p.pair && x.pair===p.id)
+ const target=exact||find(code==='en'?'windows':code+'/windows')
+ return <a key={code} href={url(target)} hrefLang={code} aria-current={code===p.lang?'page':undefined}>
+ <span lang={code}>{name}</span>{!exact&&p.file.split('.')[0]!=='INSTALL'&&<small>{setup}</small>}
+ {code===p.lang?<span aria-hidden="true">✓</span>:<ChevronRight size={15}/>}</a>
+ })}</div></dialog>
  <div role="status" id="toast" hidden/>
  </body></html>
 }
