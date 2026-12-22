@@ -2,13 +2,7 @@
 
 > Shared play requires compatible game integration and either Both or Online on every PC. If only the overlay appears, [check the game connection](status.md).
 
-## Try co-op on one PC
-
-In a build from main with Online, press **F5** or hold **RB/R1** and press **D-pad right**. Leave any active session, stand on a flat street with room around you and select **Play → Solo co-op test**.
-
-The simulated player circles the starting point. If a vehicle is available, the player alternates between running and driving every 12 seconds. **Pause packets for 4 s** interrupts the local exchange. Watch the status return to **On foot** or **Driving**. Choose **Stop solo test** to close the session.
-
-This uses one game instance and a local UDP peer. Test the internet route and the second player's view with a friend.
+Press **F5** or hold **RB/R1** and press **D-pad right** to open Online.
 
 ## Create a session
 

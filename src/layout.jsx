@@ -1,3 +1,4 @@
+import {translator} from './locale.js'
 import {BookOpen,MonitorDown,Bot,Keyboard,Gamepad2,Cable,Server,Globe,SquareTerminal,Blocks,Activity,Car,Menu,Search,Download,ArrowUpRight,Copy,AlignLeft,Globe2,ChevronDown,ChevronRight,Settings2,X,FileText,ArrowRight} from 'lucide-react'
 
 const languages={en:'English',ru:'Русский',de:'Deutsch',es:'Español',fr:'Français',it:'Italiano','pt-BR':'Português',tr:'Türkçe','zh-CN':'简体中文','zh-TW':'繁體中文'}
@@ -53,13 +54,14 @@ export function Gallery({ru,root}){
 
 export function Layout({p,title,body,toc,root,url,site,project,description}){
  const ru=p.lang==='ru'
- const t=(a,b)=>ru?b:a
+ const t=translator(p.lang)
  const home=root+(ru?'ru/':'')
  const find=id=>pages.find(x=>x.id===id)
  const [choose,setup,close]=chooser[p.lang]
  const nav=pages.filter(x=>x.lang===(ru?'ru':'en')||(ru && x.section>=2)).sort((a,b)=>a.section-b.section)
  const groups=ru?['Начало работы','Совместная игра','Серверы (EN)','Разработка (EN)']:['Getting started','Online','Hosting','Developers']
- const next=nav[nav.findIndex(x=>x===p)+1]
+ const translated=ru||p.lang==='en'
+ const next=translated?nav[nav.findIndex(x=>x===p)+1]:null
  const edit='https://github.com/Makedonskiyy/Spofy-Docs/edit/main/content/'+p.file+'.md'
  const search=t('Search docs','Поиск по сайту')
  return <html lang={p.lang}>
@@ -78,13 +80,13 @@ export function Layout({p,title,body,toc,root,url,site,project,description}){
  <a className="primary" aria-label={t('Releases','Релизы')} href={project+'/releases/latest'}><Download size={16}/><span>{t('Releases','Релизы')}</span></a>
  </div></div></header>
  <div className="shell">
- <nav id="nav" aria-label={t('Guides','Статьи')}>{groups.map((label,i)=><section key={label}>
- <h2>{label}</h2>{nav.filter(x=>x.section===i).map(x=><a key={x.id} aria-current={x===p||p.section===0&&!['en','ru'].includes(p.lang)&&x.id==='windows'?'page':undefined} href={url(x)}><x.Icon size={17} strokeWidth={1.8}/>{x.label}</a>)}
+ <nav id="nav" aria-label={t('Guides','Статьи')}>{!translated&&<section><h2>{t("Guides","Статьи")}</h2><a href={url(p)} aria-current="page"><MonitorDown size={17}/>{setup}</a></section>}{groups.map((label,i)=><section key={label}>
+ <h2>{label}{!translated&&" (EN)"}</h2>{nav.filter(x=>x.section===i).map(x=><a key={x.id} aria-current={x===p?'page':undefined} href={url(x)}><x.Icon size={17} strokeWidth={1.8}/>{x.label}</a>)}
  </section>)}
  <a className="source" href={project+'/issues'}>{t('Report an issue','Сообщить об ошибке')} <ArrowUpRight size={14}/></a>
  </nav>
  <main id="content">
- <div className="crumb"><a href={home}>{t('Guides','Статьи')}</a> <ChevronRight size={14}/> {groups[p.section]}</div>
+ <div className="crumb"><a href={home}>{t('Guides','Статьи')}</a> <ChevronRight size={14}/> {translated?groups[p.section]:setup}</div>
  <h1>{title}</h1>
  <article dangerouslySetInnerHTML={{__html:body}}/>
  {next && <a className="next" href={url(next)}>{next.label}<ArrowRight size={17}/></a>}
@@ -95,7 +97,7 @@ export function Layout({p,title,body,toc,root,url,site,project,description}){
  <a href={edit}><FileText size={15}/>{t('Edit on GitHub','Править на GitHub')}</a></div>
  </aside>
  </div>
- <dialog aria-label={search}><div className="find"><Search size={20}/><input autoFocus type="search" aria-label={search} placeholder={search}/><button aria-label={t('Close','Закрыть')} data-close><X size={20}/></button></div><div className="results"/></dialog>
+ <dialog aria-label={search}><div className="find"><Search size={20}/><input autoFocus type="search" aria-label={search} placeholder={search}/><button aria-label={close} data-close><X size={20}/></button></div><div className="results"/></dialog>
  <dialog id="languages" aria-labelledby="language-title">
  <div className="lang-head"><h2 id="language-title">{choose}</h2><button aria-label={close} data-lang-close><X size={19}/></button></div>
  <div className="lang-list">{Object.entries(languages).map(([code,name])=>{

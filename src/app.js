@@ -1,7 +1,7 @@
+import {translator} from './locale.js'
 const $=s=>document.querySelector(s)
 const all=s=>[...document.querySelectorAll(s)]
-const ru=document.documentElement.lang==='ru'
-const t=(a,b)=>ru?b:a
+const t=translator(document.documentElement.lang)
 const root=document.body.dataset.root
 const dialog=$('dialog')
 const input=$('.find input')
